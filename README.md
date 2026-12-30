@@ -20,6 +20,18 @@ The supplied test simulates a Windows machine with 32 GB of memory and an NVIDIA
 
 The profile test checks configuration logic. It cannot establish whether the model will fit, run quickly or answer accurately on your computer.
 
+## Choose a starting configuration for two computers
+
+A general recommendation based on total memory can overlook the backend and file size. A setting copied from another machine may be a poor starting point.
+
+**Worked example** — Use the two simulated profiles in `test/profile-test.cjs`. The 48 GB Mac fixture expects Metal and a 13.5 GB `Q3_K_M` file. The 32 GB Windows fixture with NVIDIA expects CUDA and a 16.8 GB `Q4_K_M` file. Compare those selections before downloading anything.
+
+**What you gain** — The fixtures show which recommendation came from which hardware description. With your actual model, check peak memory and time to first answer for the same ordinary prompt.
+
+**When to keep it simple** — Keep an existing configuration that meets your needs. A matching profile alone says nothing about actual speed, memory headroom or answer quality.
+
+[Compare related tools](../../../genesis-suite/blob/codex/initial-release/TOOLS.md) · [Test against your current workflow](../../../genesis-suite/blob/codex/initial-release/WORKFLOWS.md)
+
 <details>
 <summary><strong>Technical overview</strong></summary>
 
@@ -83,8 +95,7 @@ The M5 Pro has 48GB unified memory, but macOS reserves ~25% (~12GB). That leaves
 ### Mac (Ollama)
 
 ```bash
-git clone https://github.com/Wassimyounes01/qwen38-uncensored.git
-cd qwen38-uncensored
+# Open a terminal inside the extracted project folder.
 
 # Auto-detects Mac → pulls Q3_K_M abliterated (13.5 GB)
 node bin/install.cjs
@@ -111,8 +122,7 @@ node examples/chat.cjs "hello"
 ### Windows
 
 ```bash
-git clone https://github.com/Wassimyounes01/qwen38-uncensored.git
-cd qwen38-uncensored
+# Open a terminal inside the extracted project folder.
 
 # Auto-detects Windows → pulls Q4_K_M abliterated (16.8 GB)
 node bin/install.cjs
