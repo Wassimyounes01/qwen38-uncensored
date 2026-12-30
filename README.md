@@ -6,11 +6,30 @@
 
 <h1 align="center">Qwen 3.8 27B Uncensored</h1>
 
+Use this project to inspect local Qwen model setup options before choosing a download. It includes a hardware selector, example configuration and a small chat client.
+
+## Which local model file should you look at first?
+
+The supplied test simulates a Windows machine with 32 GB of memory and an NVIDIA GPU. The selector recommends the `Q4_K_M` variant, listed at 16.8 GB, with CUDA. This is a proposed configuration. You still need room for the conversation and the running application.
+
+- **Compare downloads** — Check the approximate file sizes and supported hardware paths before choosing which variant to try.
+- **Check a local setup** — After you have a compatible model running, try the small chat example with a familiar question before integrating it into a larger app.
+
+> [!TIP]
+> Run `node test/profile-test.cjs` to inspect the simulated profiles. [The test](test/profile-test.cjs) shows what the selector expects for each platform.
+
+The profile test checks configuration logic. It cannot establish whether the model will fit, run quickly or answer accurately on your computer.
+
+<details>
+<summary><strong>Technical overview</strong></summary>
+
 <p align="center">
   <b>Abliterated</b> Qwen 3.8 27B — uncensored at the weight level, not just prompting.<br>
   Cross-platform: <b>Mac M5 Pro</b> (Q3_K_M · 13.5GB · Metal) + <b>Windows</b> (Q4_K_M · 16.8GB · CUDA).<br>
   Optional <b>MLX</b> backend for 30-50% faster inference on Apple Silicon.
 </p>
+
+</details>
 
 <p align="center">
   <a href="https://huggingface.co/orcarouter/Qwen3.8-27B-Uncensored-GGUF"><img src="https://img.shields.io/badge/download-Abliterated%20GGUF-FFD21E?style=for-the-badge&logo=huggingface&logoColor=black" alt="Abliterated GGUF"></a>
